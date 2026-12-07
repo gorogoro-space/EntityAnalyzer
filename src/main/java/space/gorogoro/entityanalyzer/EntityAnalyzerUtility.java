@@ -44,4 +44,16 @@ public class EntityAnalyzerUtility {
     sender.sendMessage(Component.text("[EntityAnalyzer]", NamedTextColor.DARK_RED)
         .append(Component.text(" " + message, NamedTextColor.RED)));
   }
+
+  /**
+   * 集計の結果を 1 行送る。チャットで折り返さないように [EntityAnalyzer] を付けない
+   * @param CommandSender CommandSender
+   * @param String message
+   */
+  public static void sendResult(CommandSender sender, String message){
+    if (sender instanceof Player && !((Player) sender).isOnline()) {
+      return;
+    }
+    sender.sendMessage(Component.text(message, NamedTextColor.RED));
+  }
 }

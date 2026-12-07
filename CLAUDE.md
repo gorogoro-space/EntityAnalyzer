@@ -77,6 +77,7 @@
   - 数えている途中で失敗しても、実行中の状態を解除してクールダウンに入る
 - 存在しないワールド名には「ワールドが見つかりません: X」、数字でない値には「数字で指定してください: X」を出す(2.0 で追加。以前はスタックトレースだけ)
 - メッセージは `EntityAnalyzerUtility.sendMessage`(`[EntityAnalyzer]` を暗い赤、本文を赤)で送る。ログアウトしたプレイヤーには送らない
+  - `/eastatus` の結果は `EntityAnalyzerUtility.sendResult`(接頭辞なし・赤)で送る。チャットで折り返さないように、見出しは `== world Entity ==`・`== world TileEntity ==`・`== world CHEST ==` のように短くし、区切り線は出さない。複数のワールドを集計したときは、1 件も無いワールドをチャットに出さない。`getLogger()` で出すログの形式は変えていない(2.4 で変更)
 - 例外は `EntityAnalyzerUtility.logStackTrace` でスタックトレースを警告ログに出す
 
 ## 過去にハマった点(他プロジェクトでの経験)

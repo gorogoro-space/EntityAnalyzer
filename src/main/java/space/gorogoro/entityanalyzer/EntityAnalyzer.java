@@ -156,15 +156,20 @@ public class EntityAnalyzer extends JavaPlugin {
             }
           }, () -> {
             for (World world : wlist) {
+              // 1 件も無いワールドはチャットに出さない(対象が 1 つのときは、何も出なくならないように見出しを出す)
+              boolean showChat = wlist.size() == 1
+                  || !eranks.get(world.getName()).isEmpty() || !tranks.get(world.getName()).isEmpty();
               int printNum = 0;
               // エンティティー結果表示
               String msg = "========== Entity Type Rank WORLD:" + world.getName() + " ==========";
-              EntityAnalyzerUtility.sendMessage(sender, msg);
+              if (showChat) {
+                EntityAnalyzerUtility.sendResult(sender, "== " + world.getName() + " Entity ==");
+              }
               getServer().getLogger().info(msg);
               for (Entry<String, Integer> s : getEntrySortedList(eranks.get(world.getName()))) {
                 printNum++;
                 String emsg = "  ENTITY:" + s.getKey() + " COUNT:" + String.valueOf(s.getValue());
-                EntityAnalyzerUtility.sendMessage(sender, emsg);
+                EntityAnalyzerUtility.sendResult(sender, " " + s.getKey() + ": " + String.valueOf(s.getValue()));
                 getServer().getLogger().info(emsg);
                 if(printNum >= 10) {
                   break;
@@ -174,19 +179,20 @@ public class EntityAnalyzer extends JavaPlugin {
               printNum = 0;
               // タイルエンティティー結果表示
               msg = "========== TileEntity Type Rank WORLD:" + world.getName() + " ==========";
-              EntityAnalyzerUtility.sendMessage(sender, msg);
+              if (showChat) {
+                EntityAnalyzerUtility.sendResult(sender, "== " + world.getName() + " TileEntity ==");
+              }
               getServer().getLogger().info(msg);
               for (Entry<String, Integer> s : getEntrySortedList(tranks.get(world.getName()))) {
                 printNum++;
                 String tmsg = "  TILE_ENTITY:" + s.getKey() + " COUNT:" + String.valueOf(s.getValue());
-                EntityAnalyzerUtility.sendMessage(sender, tmsg);
+                EntityAnalyzerUtility.sendResult(sender, " " + s.getKey() + ": " + String.valueOf(s.getValue()));
                 getServer().getLogger().info(tmsg);
                 if(printNum >= 10) {
                   break;
                 }
               }
 
-              EntityAnalyzerUtility.sendMessage(sender, "========================================================================");
               getServer().getLogger().info("========================================================================");
             }
           });
@@ -222,8 +228,8 @@ public class EntityAnalyzer extends JavaPlugin {
             trank.merge(key, tcnt, Integer::sum);
           }, () -> {
             int printNum = 0;
-            String msg = "========== Entity Type Rank TYPE:" + target + " ==========";
-            EntityAnalyzerUtility.sendMessage(sender, msg);
+            String msg;
+            EntityAnalyzerUtility.sendResult(sender, "== " + world.getName() + " " + target + " ==");
             List<Map.Entry<String, Integer>> eresult = getEntrySortedList(erank);
             int esum = 0;
             for (Entry<String, Integer> s : eresult) {
@@ -232,7 +238,7 @@ public class EntityAnalyzer extends JavaPlugin {
               }
               msg = "  POSITION:" + s.getKey() + " ENTITY_COUNT:" + String.valueOf(s.getValue());
               getServer().getLogger().info(msg);
-              EntityAnalyzerUtility.sendMessage(sender, msg);
+              EntityAnalyzerUtility.sendResult(sender, msg);
               esum = esum + s.getValue();
               printNum++;
               if(printNum >= 10) {
@@ -249,7 +255,7 @@ public class EntityAnalyzer extends JavaPlugin {
               }
               msg = "  POSITION:" + s.getKey() + " TILE_ENTITY_COUNT:" + String.valueOf(s.getValue());
               getServer().getLogger().info(msg);
-              EntityAnalyzerUtility.sendMessage(sender, msg);
+              EntityAnalyzerUtility.sendResult(sender, msg);
               tsum = tsum + s.getValue();
               printNum++;
               if(printNum >= 10) {
@@ -258,7 +264,7 @@ public class EntityAnalyzer extends JavaPlugin {
             }
             msg = "esum:" + String.valueOf(esum) + " tsum:" + String.valueOf(tsum);
             getServer().getLogger().info(msg);
-            EntityAnalyzerUtility.sendMessage(sender, msg);
+            EntityAnalyzerUtility.sendResult(sender, msg);
           });
         }
       } else if (command.getName().equals("eatwrank")) {
