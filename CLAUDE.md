@@ -30,7 +30,7 @@
 - バージョンは `gradle.properties` の `version` だけで管理する。`plugin.yml` の `version: '${version}'` は `processResources` でビルド時に置き換わる
 - パッケージ: `space.gorogoro.entityanalyzer`(**すべて小文字**。大文字が混ざると plugin.yml の main と一致せず起動しない)
 - メッセージ・タイトルは Adventure(`Component`・`NamedTextColor`・`Title`)で送る。非推奨の `ChatColor`・`sendTitle(String, ...)` は使わない
-- 動作確認はサーバーを再起動して行う。PlugManX での読み込みは権限やコマンドの登録が不完全になることがある。jar を差し替えるときは先に古い jar を消す(同じ名前のプラグインが 2 つあると、どちらが読まれるかわからない)
+- プラグインの導入と動作確認は `plugman reload EntityAnalyzer`(PlugManX)で行う。jar を差し替えるときは先に古い jar を消す(同じ名前のプラグインが 2 つあると、どちらが読まれるかわからない)
 - サーバーと開発 PC の環境情報は `CLAUDE.local.md`(Git に入れない)を参照する
 
 ## 最重要の設計方針
