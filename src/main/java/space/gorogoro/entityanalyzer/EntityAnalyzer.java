@@ -119,11 +119,6 @@ public class EntityAnalyzer extends JavaPlugin {
   public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
     try {
       if (command.getName().equals("eastatus")) {
-        if (!sender.isOp()) {
-          EntityAnalyzerUtility.sendMessage(sender, "権限がありません。");
-          return false;
-        }
-
         if (args.length < 2) {
           List<World> wlist = new ArrayList<World>();
           if(args.length == 1) {
